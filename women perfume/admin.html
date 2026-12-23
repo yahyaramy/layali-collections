@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Layali Admin | Orders</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#150427">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Layali Admin">
+    <link rel="icon" type="image/png" href="layali-logo-transparent.png">
+    <link rel="apple-touch-icon" href="layali-logo-transparent.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Jost:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #150427;
+            --bg2: #11021f;
+            --surface: #1e0c33;
+            --surface2: #271240;
+            --ink: #f4eff8;
+            --mute: #b9aec6;
+            --accent: #c896f2;
+            --accent-ink: #170624;
+            --gold: #e6c889;
+            --line: rgba(235, 223, 238, 0.14);
+            --new: #c896f2;
+            --confirmed: #6ec1ff;
+            --shipped: #e6c889;
+            --delivered: #7be3a4;
+            --cancelled: #ff9aa8;
+            color-scheme: dark;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 15px/1.5 'Jost', system-ui, -apple-system, sans-serif;
+            padding-bottom: max(28px, env(safe-area-inset-bottom));
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Bodoni Moda', Georgia, serif;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .wrap {
+            width: min(760px, 100%);
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        .cfg-warn {
+            margin: 14px auto;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(230, 200, 137, 0.14);
+            border: 1px solid rgba(230, 200, 137, 0.5);
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        .login-wrap {
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 20px 16px;
+        }
+
+        .login-card {
+            width: min(400px, 100%);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 28px 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .login-brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .login-card p {
+            margin: 4px 0 18px;
+            color: var(--mute);
+            font-size: 14px;
+        }
+
+        .login-card label {
+            display: block;
+            margin: 12px 0 5px;
+            font-size: 13px;
+            color: var(--mute);
+        }
+
+        .input {
+            width: 100%;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 16px;
+        }
+
+        .cta {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px 20px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .cta:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .err {
+            min-height: 18px;
+            margin-top: 8px;
+            color: var(--cancelled);
+            font-size: 13px;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(21, 4, 39, 0.94);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-bottom: 10px;
+        }
+
+        .topbar-in {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .top-brand img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .top-brand h1 {
+            font-size: 20px;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+
+        .sync-txt {
+            font-size: 11px;
+            color: var(--mute);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 8px 13px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.97);
+        }
+
+        .spin {
+            display: inline-block;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 14px 0 12px;
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 10px;
+        }
+
+        .stat.hi {
+            border-color: rgba(200, 150, 242, 0.5);
+            background: rgba(200, 150, 242, 0.08);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--mute);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .stat-val {
+            font-size: 19px;
+            font-weight: 600;
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+
+        .stat.hi .stat-val {
+            color: var(--accent);
+        }
+
+        .stat.rev .stat-val {
+            color: var(--delivered);
+            font-size: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 0 6px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--mute);
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .search-row {
+            margin: 8px 0 14px;
+        }
+
+        .search-row .input {
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 15px;
+            background: var(--surface);
+        }
+
+        .app-err {
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 154, 168, 0.12);
+            border: 1px solid rgba(255, 154, 168, 0.45);
+            color: var(--cancelled);
+            font-size: 13px;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .card[data-status="new"] {
+            border-left-color: var(--new);
+        }
+
+        .card[data-status="confirmed"] {
+            border-left-color: var(--confirmed);
+        }
+
+        .card[data-status="shipped"] {
+            border-left-color: var(--shipped);
+        }
+
+        .card[data-status="delivered"] {
+            border-left-color: var(--delivered);
+        }
+
+        .card[data-status="cancelled"] {
+            border-left-color: var(--cancelled);
+            opacity: 0.78;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .ord-no {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+        }
+
+        .ord-time {
+            font-size: 12px;
+            color: var(--mute);
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+
+        .pill.new {
+            color: var(--new);
+            background: rgba(200, 150, 242, 0.14);
+            border-color: rgba(200, 150, 242, 0.35);
+        }
+
+        .pill.confirmed {
+            color: var(--confirmed);
+            background: rgba(110, 193, 255, 0.12);
+            border-color: rgba(110, 193, 255, 0.35);
+        }
+
+        .pill.shipped {
+            color: var(--shipped);
+            background: rgba(230, 200, 137, 0.12);
+            border-color: rgba(230, 200, 137, 0.35);
+        }
+
+        .pill.delivered {
+            color: var(--delivered);
+            background: rgba(123, 227, 164, 0.12);
+            border-color: rgba(123, 227, 164, 0.35);
+        }
+
+        .pill.cancelled {
+            color: var(--cancelled);
+            background: rgba(255, 154, 168, 0.12);
+            border-color: rgba(255, 154, 168, 0.35);
+        }
+
+        .cust {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .cust-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .cust-meta {
+            color: var(--mute);
+            font-size: 13px;
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        .inline-copy {
+            background: none;
+            border: 0;
+            color: var(--accent);
+            font-size: 12px;
+            text-decoration: underline;
+            padding: 0 4px;
+        }
+
+        .pay-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--bg2);
+            border: 1px solid var(--line);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .pay-tag {
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .pay-ref {
+            color: var(--ink);
+            word-break: break-all;
+        }
+
+        .notes-box {
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: rgba(230, 200, 137, 0.08);
+            border-left: 2px solid var(--gold);
+            font-size: 13px;
+            color: var(--ink);
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .items {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 8px 0;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 3px 0;
+        }
+
+        .item-row span:last-child {
+            color: var(--mute);
+            white-space: nowrap;
+        }
+
+        .totals {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: var(--mute);
+            flex-wrap: wrap;
+        }
+
+        .totals strong {
+            font-size: 18px;
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .act-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--surface2);
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .act-btn.wa {
+            border-color: rgba(123, 227, 164, 0.45);
+            color: var(--delivered);
+        }
+
+        .status-select {
+            width: 100%;
+            min-height: 42px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 48px 16px;
+            color: var(--mute);
+            border: 1px dashed var(--line);
+            border-radius: 12px;
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: max(20px, env(safe-area-inset-bottom));
+            transform: translate(-50%, 36px);
+            background: var(--ink);
+            color: var(--accent-ink);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            z-index: 90;
+            max-width: 92vw;
+            text-align: center;
+        }
+
+        #toast.on {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-wrap" id="loginView">
+        <div class="login-card">
+            <div class="login-brand">
+                <img src="layali-logo-transparent.png" alt="Layali Collection">
+                <div>
+                    <h1>Layali Admin</h1>
+                </div>
+            </div>
+            <p>Sign in to manage orders across Egypt.</p>
+            <div class="cfg-warn" id="cfgWarn" hidden>
+                Set <b>SUPABASE_ANON_KEY</b> at the bottom of <code>admin.html</code> first.
+            </div>
+            <form id="loginForm" novalidate>
+                <label for="lEmail">Admin email</label>
+                <input class="input" id="lEmail" type="email" autocomplete="username" required
+                    placeholder="admin@example.com">
+                <label for="lPass">Password</label>
+                <input class="input" id="lPass" type="password" autocomplete="current-password" required
+                    placeholder="••••••••">
+                <div class="err" id="lErr"></div>
+                <button class="cta" id="lBtn" type="submit">Sign In</button>
+            </form>
+        </div>
+    </main>
+
+    <div id="appView" hidden>
+        <header class="topbar">
+            <div class="wrap topbar-in">
+                <div class="top-brand">
+                    <img src="layali-logo-transparent.png" alt="">
+                    <div>
+                        <h1>Orders</h1>
+                        <div class="sync-txt" id="lastSync">Loading...</div>
+                    </div>
+                </div>
+                <div class="top-actions">
+                    <button class="icon-btn" id="refreshBtn" type="button" aria-label="Refresh orders">
+                        <span id="refreshIcon">&#x21bb;</span> Refresh
+                    </button>
+                    <button class="icon-btn" id="logoutBtn" type="button">Log out</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <div class="stats">
+                <div class="stat hi">
+                    <div class="stat-label">New</div>
+                    <div class="stat-val" id="statNew">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Today</div>
+                    <div class="stat-val" id="statToday">0</div>
+                </div>
+                <div class="stat rev">
+                    <div class="stat-label">Delivered</div>
+                    <div class="stat-val" id="statRev">0 EGP</div>
+                </div>
+            </div>
+
+            <div class="tabs" id="statusTabs" role="tablist" aria-label="Filter by status"></div>
+
+            <div class="search-row">
+                <input class="input" id="searchBox" type="search"
+                    placeholder="Search order #, name, phone, area, item..." aria-label="Search orders">
+            </div>
+
+            <div class="app-err" id="appErr" hidden></div>
+            <div class="list" id="ordersList"></div>
+        </main>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* ====== عدّل السطر التاني بس ====== */
+        const SUPABASE_URL = 'https://weyyeredxkbtzegaydff.supabase.co'.replace(/\/+$/, '');
+        const SUPABASE_ANON_KEY = 'sb_publishable_zOhG6zCD0BkaZlbHSqUIHQ_1Qi965Ax'; // الصق مفتاح sb_publishable_... هنا
+        /* ================================= */
+
+        const SESSION_KEY = 'layali-admin-session';
+        const STATUS_LIST = ['all', 'new', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+        const STATUS_LABELS = {
+            all: 'All',
+            new: 'New',
+            confirmed: 'Confirmed',
+            shipped: 'Shipped',
+            delivered: 'Delivered',
+            cancelled: 'Cancelled'
+        };
+        const PAY_LABELS = {
+            cod: 'Cash on Delivery',
+            instapay: 'InstaPay',
+            vfcash: 'Vodafone Cash'
+        };
+
+        const $ = s => document.querySelector(s);
+        const fmt = n => Number(n || 0).toLocaleString('en-US') + ' EGP';
+        const escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, ch => escMap[ch]);
+
+        const isConfigured = () =>
+            SUPABASE_URL.startsWith('https://') &&
+            !SUPABASE_URL.includes('YOUR-PROJECT') &&
+            SUPABASE_ANON_KEY &&
+            !SUPABASE_ANON_KEY.includes('YOUR_ANON_PUBLIC_KEY');
+
+        let session = null;
+        let refreshPromise = null;
+        let orders = [];
+        let activeStatus = 'all';
+        let searchTerm = '';
+        let loading = false;
+        let pollTimer = null;
+
+        function toast(msg) {
+            const t = $('#toast');
+            t.textContent = msg;
+            t.classList.add('on');
+            clearTimeout(toast.timer);
+            toast.timer = setTimeout(() => t.classList.remove('on'), 2200);
+        }
+
+        function copyText(text, label) {
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(
+                    () => toast(label + ' copied'),
+                    () => toast('Copy blocked on this browser')
+                );
+            } else {
+                toast('Copy blocked on this browser');
+            }
+        }
+
+        function loadSession() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+                if (raw && raw.access_token && raw.refresh_token) return raw;
+            } catch (err) { }
+            return null;
+        }
+
+        function saveSession(data) {
+            const now = Math.floor(Date.now() / 1000);
+            session = {
+                access_token: data.access_token,
+                refresh_token: data.refresh_token,
+                expires_at: data.expires_at || (now + (Number(data.expires_in) || 3600)),
+                email: (data.user && data.user.email) ? data.user.email : (session ? session.email : '')
+            };
+            try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (err) { }
+        }
+
+        function clearSession() {
+            session = null;
+            try { localStorage.removeItem(SESSION_KEY); } catch (err) { }
+        }
+
+        function showLogin(errMsg) {
+            stopPolling();
+            $('#appView').hidden = true;
+            $('#loginView').hidden = false;
+            $('#lErr').textContent = errMsg || '';
+            $('#cfgWarn').hidden = isConfigured();
+        }
+
+        function showApp() {
+            $('#loginView').hidden = true;
+            $('#appView').hidden = false;
+            startPolling();
+            loadOrders(false);
+        }
+
+        async function refreshSession() {
+            if (!session || !session.refresh_token) return false;
+            if (refreshPromise) return refreshPromise;
+
+            refreshPromise = (async () => {
+                try {
+                    const res = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'apikey': SUPABASE_ANON_KEY
+                        },
+                        body: JSON.stringify({ refresh_token: session.refresh_token })
+                    });
+                    if (!res.ok) return false;
+                    const data = await res.json();
+                    if (!data || !data.access_token) return false;
+                    saveSession(data);
+                    return true;
+                } catch (err) {
+                    return false;
+                } finally {
+                    refreshPromise = null;
+                }
+            })();
+
+            return refreshPromise;
+        }
+
+        async function apiFetch(path, opts, retried) {
+            if (!session) throw new Error('Not signed in');
+            const now = Math.floor(Date.now() / 1000);
+            if (session.expires_at && (session.expires_at - 60) <= now) {
+                const ok = await refreshSession();
+                if (!ok) {
+                    clearSession();
+                    showLogin('Session expired. Please sign in again.');
+                    throw new Error('Session expired');
+                }
+            }
+
+            const headers = Object.assign({
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': 'Bearer ' + session.access_token
+            }, (opts && opts.headers) || {});
+
+            const res = await fetch(SUPABASE_URL + path, Object.assign({}, opts, { headers }));
+
+            if (res.status === 401 && !retried) {
+                const ok = await refreshSession();
+                if (ok) return apiFetch(path, opts, true);
+                clearSession();
+                showLogin('Session expired. Please sign in again.');
+                throw new Error('Session expired');
+            }
+
+            return res;
+        }
+
+        $('#loginForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!isConfigured()) {
+                $('#lErr').textContent = 'Update SUPABASE_ANON_KEY first.';
+                return;
+            }
+            const email = $('#lEmail').value.trim();
+            const password = $('#lPass').value;
+            if (!email || !password) {
+                $('#lErr').textContent = 'Enter your email and password.';
+                return;
+            }
+            const btn = $('#lBtn');
+            btn.disabled = true;
+            btn.textContent = 'Signing in...';
+            $('#lErr').textContent = '';
+
+            try {
+                const res = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.access_token) {
+                    throw new Error(data.error_description || data.msg || 'Invalid email or password.');
+                }
+                saveSession(data);
+                $('#lPass').value = '';
+                showApp();
+            } catch (err) {
+                $('#lErr').textContent = err.message || 'Sign in failed. Check your connection.';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Sign In';
+            }
+        });
+
+        $('#logoutBtn').addEventListener('click', async () => {
+            const token = session ? session.access_token : '';
+            clearSession();
+            orders = [];
+            showLogin('');
+            if (token && isConfigured()) {
+                fetch(SUPABASE_URL + '/auth/v1/logout', {
+                    method: 'POST',
+                    headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + token }
+                }).catch(() => { });
+            }
+        });
+
+        function parseItems(raw) {
+            if (Array.isArray(raw)) return raw;
+            if (typeof raw === 'string') {
+                try {
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (err) { return []; }
+            }
+            return [];
+        }
+
+        function waPhone(raw) {
+            const digits = String(raw || '').replace(/\D+/g, '');
+            if (digits.startsWith('0020')) return digits.slice(2);
+            if (digits.startsWith('20')) return digits;
+            if (digits.startsWith('0')) return '20' + digits.slice(1);
+            return digits;
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '';
+            try {
+                return new Date(iso).toLocaleString('en-EG', {
+                    day: 'numeric',
+                    month: 'short',
+                    hour: 'numeric',
+                    minute: '2-digit'
+                });
+            } catch (err) { return iso; }
+        }
+
+        function isToday(iso) {
+            if (!iso) return false;
+            const d = new Date(iso);
+            const n = new Date();
+            return d.getFullYear() === n.getFullYear() &&
+                d.getMonth() === n.getMonth() &&
+                d.getDate() === n.getDate();
+        }
+
+        function buildCourierText(o, items) {
+            const pay = PAY_LABELS[o.payment_method] || o.payment_method || 'COD';
+            const itemLines = items.map(it => {
+                const c = it.color ? ' [' + it.color + ']' : '';
+                return `- ${it.qty || 1}x ${it.name || 'Item'}${c}`;
+            }).join('\n');
+            return [
+                `Order: ${o.order_no}`,
+                `Customer: ${o.customer_name}`,
+                `Phone: ${o.phone}`,
+                `Address: ${o.city}, ${o.area} - ${o.address}`,
+                o.notes ? `Notes: ${o.notes}` : '',
+                `Items:\n${itemLines}`,
+                `Payment: ${pay}${o.payment_ref ? ' (From: ' + o.payment_ref + ')' : ''}`,
+                `Total: ${fmt(o.total)}`
+            ].filter(Boolean).join('\n');
+        }
+
+        async function loadOrders(silent) {
+            if (loading || !session) return;
+            loading = true;
+            if (!silent) $('#refreshIcon').classList.add('spin');
+            $('#appErr').hidden = true;
+
+            try {
+                const res = await apiFetch('/rest/v1/orders?select=*&order=created_at.desc&limit=300', { method: 'GET' });
+                if (!res.ok) {
+                    const msg = await res.text().catch(() => '');
+                    throw new Error('Could not load orders (' + res.status + '). ' + (msg.includes('permission') ? 'Check admin RLS email policy.' : ''));
+                }
+                const data = await res.json();
+                orders = Array.isArray(data) ? data : [];
+                const t = new Date().toLocaleTimeString('en-EG', { hour: 'numeric', minute: '2-digit' });
+                $('#lastSync').textContent = (session.email ? session.email + ' · ' : '') + 'Updated ' + t;
+                renderAll();
+            } catch (err) {
+                if (err.message !== 'Session expired') {
+                    $('#appErr').textContent = err.message || 'Failed to load orders.';
+                    $('#appErr').hidden = false;
+                }
+            } finally {
+                loading = false;
+                $('#refreshIcon').classList.remove('spin');
+            }
+        }
+
+        async function updateStatus(orderId, newStatus, selectEl) {
+            const target = orders.find(o => String(o.id) === String(orderId));
+            if (!target) return;
+            const prevStatus = target.status || 'new';
+            if (newStatus === prevStatus) return;
+
+            selectEl.disabled = true;
+            try {
+                const res = await apiFetch('/rest/v1/orders?id=eq.' + encodeURIComponent(orderId), {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=representation'
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                if (!res.ok) throw new Error('Update failed (' + res.status + ')');
+                const rows = await res.json().catch(() => []);
+                if (!Array.isArray(rows) || !rows.length) {
+                    throw new Error('Blocked by RLS — check admin UPDATE policy email.');
+                }
+                target.status = newStatus;
+                toast(`${target.order_no} → ${STATUS_LABELS[newStatus] || newStatus}`);
+                renderAll();
+            } catch (err) {
+                selectEl.value = prevStatus;
+                toast(err.message || 'Could not update status');
+            } finally {
+                selectEl.disabled = false;
+            }
+        }
+
+        function renderAll() {
+            const counts = { all: orders.length, new: 0, confirmed: 0, shipped: 0, delivered: 0, cancelled: 0 };
+            let todayCount = 0;
+            let deliveredRev = 0;
+
+            orders.forEach(o => {
+                const s = STATUS_LABELS[o.status] ? o.status : 'new';
+                counts[s] = (counts[s] || 0) + 1;
+                if (isToday(o.created_at)) todayCount++;
+                if (s === 'delivered') deliveredRev += Number(o.total || 0);
+            });
+
+            $('#statNew').textContent = counts.new;
+            $('#statToday').textContent = todayCount;
+            $('#statRev').textContent = fmt(deliveredRev);
+
+            $('#statusTabs').innerHTML = STATUS_LIST.map(st => {
+                const on = activeStatus === st;
+                return `<button class="tab ${on ? 'active' : ''}" type="button" data-st="${st}" aria-pressed="${on}">${STATUS_LABELS[st]} (${counts[st] || 0})</button>`;
+            }).join('');
+
+            const q = searchTerm.trim().toLowerCase();
+            const filtered = orders.filter(o => {
+                const s = STATUS_LABELS[o.status] ? o.status : 'new';
+                if (activeStatus !== 'all' && s !== activeStatus) return false;
+                if (!q) return true;
+                const itemsText = parseItems(o.items).map(i => i.name || '').join(' ');
+                const hay = [o.order_no, o.customer_name, o.phone, o.city, o.area, o.address, o.payment_ref, itemsText].join(' ').toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (!filtered.length) {
+                $('#ordersList').innerHTML = `<div class="empty">${orders.length ? 'No orders match this filter.' : 'No orders yet. New orders will appear here automatically.'}</div>`;
+                return;
+            }
+
+            $('#ordersList').innerHTML = filtered.map(o => {
+                const s = STATUS_LABELS[o.status] ? o.status : 'new';
+                const items = parseItems(o.items);
+                const payLabel = PAY_LABELS[o.payment_method] || o.payment_method || 'Cash on Delivery';
+                const cleanTel = String(o.phone || '').replace(/[^\d+]/g, '');
+                const waMsg = encodeURIComponent(
+                    `Hello ${o.customer_name || ''}, confirming your Layali Collection order ${o.order_no} (Total: ${fmt(o.total)}, ${payLabel}).`
+                );
+                const waUrl = 'https://wa.me/' + waPhone(o.phone) + '?text=' + waMsg;
+
+                const itemsHtml = items.length ? items.map(it => {
+                    const colorTxt = it.color ? ` [${esc(it.color)}]` : '';
+                    const qty = Number(it.qty || 1);
+                    const line = it.line_total !== undefined ? it.line_total : (Number(it.unit_price || 0) * qty);
+                    return `<div class="item-row"><span>${qty}&times; ${esc(it.name || 'Item')}${colorTxt}</span><span>${fmt(line)}</span></div>`;
+                }).join('') : '<div class="item-row"><span>No item details</span><span>—</span></div>';
+
+                const statusOpts = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(st =>
+                    `<option value="${st}" ${s === st ? 'selected' : ''}>Status: ${STATUS_LABELS[st]}</option>`
+                ).join('');
+
+                return `
+          <article class="card" data-status="${s}">
+            <div class="card-top">
+              <div>
+                <div class="ord-no">${esc(o.order_no)}</div>
+                <div class="ord-time">${esc(formatDate(o.created_at))}</div>
+              </div>
+              <span class="pill ${s}">${STATUS_LABELS[s]}</span>
+            </div>
+
+            <div class="cust">
+              <div class="cust-name">${esc(o.customer_name)}</div>
+              <div class="cust-meta">
+                ${esc(o.phone)}
+                <button class="inline-copy" type="button" data-copy-phone="${esc(o.phone)}">Copy</button>
+              </div>
+              <div class="cust-meta">${esc(o.city)}, ${esc(o.area)} &mdash; ${esc(o.address)}</div>
+            </div>
+
+            <div class="pay-box">
+              <span class="pay-tag">${esc(payLabel)}</span>
+              ${o.payment_ref ? `<span class="pay-ref">From: ${esc(o.payment_ref)}</span><button class="inline-copy" type="button" data-copy-ref="${esc(o.payment_ref)}">Copy</button>` : ''}
+            </div>
+
+            ${o.notes ? `<div class="notes-box">Note: ${esc(o.notes)}</div>` : ''}
+
+            <div class="items">${itemsHtml}</div>
+
+            <div class="totals">
+              <span>Sub ${fmt(o.subtotal)} + Ship ${fmt(o.delivery)}</span>
+              <strong>${fmt(o.total)}</strong>
+            </div>
+
+            <div class="actions">
+              <a class="act-btn" href="tel:${esc(cleanTel)}">Call</a>
+              <a class="act-btn wa" href="${esc(waUrl)}" target="_blank" rel="noopener">WhatsApp</a>
+              <button class="act-btn" type="button" data-copy-courier="${esc(o.id)}">Copy</button>
+            </div>
+
+            <select class="status-select" data-id="${esc(o.id)}" aria-label="Update status for ${esc(o.order_no)}">
+              ${statusOpts}
+            </select>
+          </article>`;
+            }).join('');
+        }
+
+        $('#refreshBtn').addEventListener('click', () => loadOrders(false));
+
+        $('#statusTabs').addEventListener('click', e => {
+            const tab = e.target.closest('.tab');
+            if (!tab) return;
+            activeStatus = tab.dataset.st;
+            renderAll();
+        });
+
+        $('#searchBox').addEventListener('input', e => {
+            searchTerm = e.target.value;
+            renderAll();
+        });
+
+        $('#ordersList').addEventListener('click', e => {
+            const pBtn = e.target.closest('[data-copy-phone]');
+            if (pBtn) return copyText(pBtn.dataset.copyPhone, 'Phone');
+            const rBtn = e.target.closest('[data-copy-ref]');
+            if (rBtn) return copyText(rBtn.dataset.copyRef, 'Payment ref');
+            const cBtn = e.target.closest('[data-copy-courier]');
+            if (cBtn) {
+                const o = orders.find(x => String(x.id) === String(cBtn.dataset.copyCourier));
+                if (o) copyText(buildCourierText(o, parseItems(o.items)), 'Order details');
+            }
+        });
+
+        $('#ordersList').addEventListener('change', e => {
+            const sel = e.target.closest('.status-select');
+            if (!sel) return;
+            updateStatus(sel.dataset.id, sel.value, sel);
+        });
+
+        function startPolling() {
+            stopPolling();
+            pollTimer = setInterval(() => {
+                if (document.hidden || !session) return;
+                if (document.activeElement && document.activeElement.tagName === 'SELECT') return;
+                loadOrders(true);
+            }, 30000);
+        }
+
+        function stopPolling() {
+            if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && session) loadOrders(true);
+        });
+
+        $('#cfgWarn').hidden = isConfigured();
+        session = loadSession();
+        if (session && isConfigured()) {
+            showApp();
+        } else {
+            showLogin('');
+        }
+    </script>
+</body>
+
+</html>
